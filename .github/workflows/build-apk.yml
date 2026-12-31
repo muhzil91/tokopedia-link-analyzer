@@ -21,15 +21,7 @@ jobs:
           gradle-version: '8.9'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          accept-android-sdk-licenses: false
-
-      - name: Accept Android SDK licenses
-        shell: bash
-        run: |
-          set +o pipefail
-          yes | sdkmanager --licenses
+        uses: android-actions/setup-android@v4
 
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
